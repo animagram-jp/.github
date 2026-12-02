@@ -10,7 +10,7 @@
 | flair | < 0.2 | false |
 | | 0.2.x | true |
 | rectgrid | < 0.4 | false |
-| | 0.4.x | True |
+| | 0.4.x | true |
 
 ## Reporting a Vulnerability
 
