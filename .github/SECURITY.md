@@ -4,12 +4,13 @@
 
 | Repository | Version | Supported |
 |-|-|-|
-| app | 0.0.x | True |
-| css | 0.1.x | True |
-| context-engine | 0.1.x | True |
-| flair | 0.1.x | True |
-| rectgrid | 0.4.x | True |
-| rectgrid | < 0.4 | False |
+| app | 0.0.x | true |
+| css | 0.1.x | true |
+| context-engine | 0.1.x | true |
+| flair | < 0.2 | false |
+| | 0.2.x | true |
+| rectgrid | < 0.4 | false |
+| | 0.4.x | True |
 
 ## Reporting a Vulnerability
 
