@@ -69,17 +69,3 @@ Built with `no_std Rust`, `FLAIR(Factored Level And Interleaved Ridge)`.
 |-|-|
 | `>=0.1.0` | Current. Not used by ourselves yet. |
 | `>=1.0.0` | Used by ourselves, with the feedback applied. |
-
-### [context-engine](https://github.com/animagram-jp/context-engine)
-
-![GitHub tag](https://img.shields.io/github/v/tag/animagram-jp/context-engine?sort=semver&label=version)
-
-Declarative context management for request handlers.  
-Eliminates the asymmetry between nodes in a system using a YAML DSL.
-
-Built with `no_std Rust`, `YAML`.
-
-| Version | Schedule |
-|-|-|
-| `>=0.1.0` | Current. Not used by ourselves yet. |
-| `>=1.0.0` | Used by ourselves, with the feedback applied. Otherwise, the repository may be archived. |
