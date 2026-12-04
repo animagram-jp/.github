@@ -102,7 +102,7 @@ curl -fsSL -H "Accept: application/vnd.github.raw+json" "https://api.github.com/
 
 - Selection: prefer no dependency. Add one only when writing and maintaining the function inside the repository costs more than auditing the dependency. A dependency must have a public repository and a license compatible with Apache-2.0.
 - Obtainment: Rust crates come from crates.io through cargo, npm packages from the npm registry through `npm ci`, and GitHub Actions from GitHub pinned by a full commit SHA. Lock files (`Cargo.lock`, `package-lock.json`) are committed for what a repository builds and deploys.
-- Tracking: Dependabot opens weekly update pull requests for every ecosystem declared in `.github/dependabot.yml`. CodeQL and OpenSSF Scorecard run in CI. Third-party works copied into a repository are listed in `./NOTICE`.
+- Tracking: Dependabot opens weekly update pull requests for every ecosystem declared in `.github/dependabot.yml`. CodeQL and OpenSSF Scorecard run in CI. Third-party works copied into a repository carry their copyright holders and licenses in [REUSE](https://reuse.software/) form: an SPDX header in the file, or an annotation in `./REUSE.toml`.
 
 ## Release
 
