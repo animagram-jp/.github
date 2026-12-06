@@ -118,6 +118,7 @@ The following example uses Rust. When using a different stack, adapt it accordin
 
 - Use 4 spaces (0x20) for indentation.
 - When a document is written in a language other than English, state it in the front matter: `lang: ja` and `translations: none`.
+- An empty table cell means the same as the cell above.
 
 ## Name
 
