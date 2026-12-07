@@ -13,26 +13,25 @@
 
 ## Reporting a Vulnerability
 
-Please report a vulnerability via below URL:
+- Report a vulnerability privately via `https://github.com/animagram-jp/<repository>/security/advisories/new`. Do not open a public issue for it.
+- The maintainer acknowledges a report within 14 days.
 
-- https://github.com/animagram-jp/app/security/advisories/new
-- https://github.com/animagram-jp/css/security/advisories/new
-- https://github.com/animagram-jp/flair/security/advisories/new
-- https://github.com/animagram-jp/rectgrid/security/advisories/new
+## Automated Findings
+
+- CodeQL reports static analysis findings, and Dependabot reports known vulnerabilities in dependencies, as alerts of each repository.
+- Every alert is fixed or dismissed before the next release, and within the deadline below, counted from the earlier of the publication and the detection of the vulnerability.
+- An alert is dismissed only when the maintainer judges it not exploitable, with the reason recorded in the alert.
+- An exploitable alert in a supported version follows the Disclosure Policy as a reported vulnerability.
+
+| Severity | Deadline |
+|-|-|
+| Critical | 30 days |
+| High | 30 days |
+| Medium | 60 days |
+| Low | 180 days |
 
 ## Disclosure Policy
 
-- Report a vulnerability only through the URLs above. Do not open a public issue for it.
-- The maintainer acknowledges a report within 14 days.
 - The maintainer and the reporter agree on a disclosure date. The default is the release date of the fix, and it is no later than 90 days after the report.
 - A fix is released for the supported versions listed above.
-- The advisory credits the reporter unless the reporter declines.
-
-## Published Vulnerabilities
-
-Fixed vulnerabilities are published as GitHub Security Advisories of each repository:
-
-- https://github.com/animagram-jp/app/security/advisories
-- https://github.com/animagram-jp/css/security/advisories
-- https://github.com/animagram-jp/flair/security/advisories
-- https://github.com/animagram-jp/rectgrid/security/advisories
+- A fixed vulnerability is published at `https://github.com/animagram-jp/<repository>/security/advisories`, crediting the reporter unless the reporter declines.
