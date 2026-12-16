@@ -1,11 +1,24 @@
 ---
 lang: ja
+modified: 2026-11-05
+title: Quality checklist
 translations: none
 ---
 
-ASVS 5.0を中心に、日本語で[References: 各品質チェックリスト](#References)を過不足なく網羅するための対応表。
+ASVS 5.0を中心に、以下の公開物を過不足なく網羅するための対応表。
 
-# 使用方法
+| Reference | Title | Version | Origin |
+|-|-|-|-|
+| asvs_5.0 | OWASP ASVS 5.0.0本文(md/)と配布物(csv, json) | 5.0.0 / commit 62981c68fd06 | https://github.com/OWASP/ASVS/tree/master/5.0 |
+| osps_baseline_2026.08.28 | OpenSSF OSPS Baseline各カテゴリ(OSPS-*.yaml)と用語集(lexicon.yaml) | v2026.08.28 | https://github.com/ossf/security-baseline/tree/v2026.08.28/baseline |
+| openssf_badge | OpenSSF Best Practices Badge基準(criteria.yml, criteria.md) | commit dfb72c12398d | https://github.com/coreinfrastructure/best-practices-badge |
+| proactive_controls_wip | OWASP Top 10 Proactive Controls Future Top 10 (WIP) C1〜C10 | commit 4f5cb1081b42 | https://github.com/OWASP/www-project-proactive-controls/tree/master/docs/the-top-10 |
+| anssi_rust | ANSSI Secure Rust Guidelines英語版本文(md)とチェックリスト(checklist.html) | commit 3f9e2e28095d | https://github.com/ANSSI-FR/rust-guide / https://anssi-fr.github.io/rust-guide/checklist.html |
+| ipa_websecurity | 安全なウェブサイトの作り方(000017316.pdf, 115ページ)/セキュリティ実装 チェックリスト(000044403.xlsx) | 改訂第7版2021-03 | https://www.ipa.go.jp/security/vuln/websecurity/about.html |
+| ipa_20 | ウェブサイトのセキュリティ対策のチェックポイント20ヶ条 チェックリスト(000070296.xlsx)/解説ページ(sitecheck.html) | - | https://www.ipa.go.jp/security/vuln/websecurity/sitecheck.html |
+| ipa_ec | ECサイト構築・運用セキュリティガイドライン(000109337.pdf)/付録 構築時・運用時チェックリスト(000109335.xlsx) | - | https://www.ipa.go.jp/security/guide/vuln/guideforecsite.html |
+
+# How to use
 
 1. リリース前、構成変更時、四半期に1回のいずれかで[asvs_summary.tsv: ASVS 5.0 細目別日本語要約・各資料の対応箇所リスト(TSV)](./asvs_summary.tsv)の1行目からの全項目と、[Remaining](#remaining)の全項目を確認する。
 
@@ -33,21 +46,6 @@ ASVS 5.0を中心に、日本語で[References: 各品質チェックリスト](
 | 2026-11-09 | example | Andyou | `6.3.3` | Not yet | - |
 | 2026-11-09 | example | Andyou | `10.*.*` | No need | No use of OAuth nor OIDC. |
 | 2026-11-09 | example | Andyou | `15.2.1` | Exception | `<reason>; <alternative>; <residual risk>; <business impact>; <deadline>; <exit condition>; <approver>` |
-
-# References
-
-取得日: 2026-11-05
-
-| Path | Title | Version | Origin |
-|-|-|-|-|
-| asvs_5.0 | OWASP ASVS 5.0.0本文(md/)と配布物(csv, json) | 5.0.0 / commit 62981c68fd06 | https://github.com/OWASP/ASVS/tree/master/5.0 |
-| osps_baseline_2026.08.28 | OpenSSF OSPS Baseline各カテゴリ(OSPS-*.yaml)と用語集(lexicon.yaml) | v2026.08.28 | https://github.com/ossf/security-baseline/tree/v2026.08.28/baseline |
-| openssf_badge | OpenSSF Best Practices Badge基準(criteria.yml, criteria.md) | commit dfb72c12398d | https://github.com/coreinfrastructure/best-practices-badge |
-| proactive_controls_wip | OWASP Top 10 Proactive Controls Future Top 10 (WIP) C1〜C10 | commit 4f5cb1081b42 | https://github.com/OWASP/www-project-proactive-controls/tree/master/docs/the-top-10 |
-| anssi_rust | ANSSI Secure Rust Guidelines英語版本文(md)とチェックリスト(checklist.html) | commit 3f9e2e28095d | https://github.com/ANSSI-FR/rust-guide / https://anssi-fr.github.io/rust-guide/checklist.html |
-| ipa_websecurity | 安全なウェブサイトの作り方(000017316.pdf, 115ページ)/セキュリティ実装 チェックリスト(000044403.xlsx) | 改訂第7版2021-03 | https://www.ipa.go.jp/security/vuln/websecurity/about.html |
-| ipa_20 | ウェブサイトのセキュリティ対策のチェックポイント20ヶ条 チェックリスト(000070296.xlsx)/解説ページ(sitecheck.html) | - | https://www.ipa.go.jp/security/vuln/websecurity/sitecheck.html |
-| ipa_ec | ECサイト構築・運用セキュリティガイドライン(000109337.pdf)/付録 構築時・運用時チェックリスト(000109335.xlsx) | - | https://www.ipa.go.jp/security/guide/vuln/guideforecsite.html |
 
 # 参考: sources.tsvの生成手順
 
