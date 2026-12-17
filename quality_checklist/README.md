@@ -24,9 +24,9 @@ ASVS 5.0を中心に、以下の公開物を過不足なく網羅するための
 
 2. 各項目の詳細な内容は、[asvs_ja.tsv: ASVS 5.0 細目別非公式日本語訳(TSV)](./asvs_ja.tsv)及び[sources.tsv: 各資料の項目原文リスト(TSV)](./sources.tsv)で確認する。なお、ASVS 5.0の第三者の日本語訳プロジェクトとして、[owasp-ja/asvs-ja](https://github.com/owasp-ja/asvs-ja/)が存在する。
 
-3. 確認時は、以下の[記録形式](#記録形式)を参考に、各項目のStatus列を埋める。対応不要とする場合は理由をNoteに残す。
+3. 確認時は、以下の[Record format](#record-format)を参考に、各項目のStatus列を埋める。対応不要とする場合は理由をNoteに残す。
 
-# 記録形式
+# Record format
 
 | Reference | Version |
 |-|-|
@@ -46,23 +46,6 @@ ASVS 5.0を中心に、以下の公開物を過不足なく網羅するための
 | 2026-11-09 | example | Andyou | `6.3.3` | Not yet | - |
 | 2026-11-09 | example | Andyou | `10.*.*` | No need | No use of OAuth nor OIDC. |
 | 2026-11-09 | example | Andyou | `15.2.1` | Exception | `<reason>; <alternative>; <residual risk>; <business impact>; <deadline>; <exit condition>; <approver>` |
-
-# 参考: sources.tsvの生成手順
-
-列は`reference`、`id`、`heading`、`level`、`text`の5つ。値の引用符は付けず、セル内の空白と改行は半角スペース1つにまとめる。行の順序は下表の資料順、資料内は原典の出現順。該当する値がない列は空にする。
-
-Source列のパスは、GitHub由来の資料はReferences表のVersionのcommitまたはタグにおけるリポジトリ内のパス、IPA資料はこのディレクトリからの相対パス。
-
-| Reference | Source | Id | Heading | Level | Text |
-|-|-|-|-|-|-|
-| ASVS | `5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.csv`の全行 | req_idから先頭の`V`を除く | section_idから先頭の`V`を除き、半角スペースとsection_nameを続ける | `L`+L列 | req_description |
-| OSPS | `baseline/OSPS-*.yaml`をファイル名の昇順に読み、各controlのassessment-requirementsのうち、`state: Retired`でないもの | id | controlのtitle | applicabilityのmaturity-Nのうち最小のNに`L`を付ける | text |
-| Badge | `criteria/criteria.yml`の`'0'`(Passing)配下を記載順に辿った各基準 | 基準の識別子 | 第1階層の分類名 | category | `docs/criteria.md`の`<a name="識別子"></a>`から直後の` <sup>`までの本文。HTMLタグを除き、文字参照を戻す |
-| PC | `docs/the-top-10/`のc1〜c10の各mdで、`## Implementation`節の`###`見出し。`####`は含めない | `Cn.k`(kは節内の見出し順)。`###`見出しがない章は`Cn` | H1の`Cn: `以降 | 空 | 見出しから先頭の`N) `を除いたもの。`###`見出しがない章はheadingと同じ |
-| ANSSI | `src/en/`配下のmd全ファイル(サブディレクトリを含む)をパスの昇順に読み、HTMLコメントの外にある`<div class="reco">`要素を抜く | id属性 | title属性 | type属性 | 要素の中身 |
-| IPA | `ipa_websecurity/000044403.xlsx`の1シート目で、「H 解説」列値が`N-(`で始まる行 | 「H 解説」列値 | 「B 脆弱性の種類」列値。C列に小区分があれば半角スペースで続ける。B列は空なら直前の値、C列は空なら同じB列の範囲内でのみ直前の値 | 「D 対策の性質」列値。空なら直前の値 | 「G 実施項目」列値 |
-| 20ヶ条 | `ipa_20/000070296.xlsx`の1シート目で、B列が`(N)`の行 | 括弧内の数字 | 「C カテゴリ」列値。空なら直前の値 | 空 | 「D 実施項目」列値 |
-| EC | `ipa_ec/000109335.xlsx`の構築時、運用時の2シートで、「B 要件NO」列値が整数の行 | `構築 N`または`運用 N` | `構築`または`運用` | 「D 区分」列値 | 「C セキュリティ対策要件（構築時）」または「...（運用時）」列値 |
 
 # Remaining
 
@@ -188,36 +171,16 @@ asvs_summary.tsvのどのASVS項目にも紐付かない項目。
 | `EC 運用 5` | 重要な情報のバックアップを取得する | |
 | `EC 運用 7` | サイバー保険に加入する | |
 
-# Others
+# Cross-cutting
+
+個別の対策ではなく、チェックリスト全体の適用範囲や進め方に関わる項目。
 
 | Identifier | Summary | Refs |
 |-|-|-|
 | `20ヶ条 3` | 「安全なウェブサイトの作り方」の脆弱性への対策をし、「セキュリティ実装 チェックリスト」を確認済みか | `EC 構築 1` |
 | `20ヶ条 19` | クラウドなどのサービス利用で、自組織の責任範囲を把握した上で必要な対策をしているか | |
 
-# License
-
-ライセンス本文は[LICENSES](../LICENSES)に置く。
-資料に由来する部分は元の資料のライセンスに従い、それ以外の部分はApache-2.0とする。
-
-| File | License |
-|-|-|
-| asvs_ja.tsv | CC-BY-SA-4.0(OWASP ASVS 5.0.0の翻訳) |
-| asvs_summary.tsv | summary列はCC-BY-SA-4.0(OWASP ASVS 5.0.0の要約)、id列とrefs列はApache-2.0 |
-| sources.tsv | 行ごとに、reference列の資料のライセンス |
-| README.md | Remaining、Othersの各行は要約元の資料のライセンス、ASVS 15.1.2の表のSummary列は要約元の資料のライセンス、それ以外はApache-2.0 |
-
-| Source | Author | License | Changes |
-|-|-|-|-|
-| OWASP Application Security Verification Standard 5.0.0 | OWASP Foundation | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | 要件の原文の抜粋、日本語への翻訳と要約 |
-| OpenSSF OSPS Baseline v2026.08.28 | Open Source Security Foundation | [Apache-2.0](../LICENSES/Apache-2.0.txt) | 要件の原文の抜粋と日本語の要約 |
-| OpenSSF Best Practices Badge基準 | The Linux Foundation, the Institute for Defense Analyses, and other project contributors | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)以降 | 基準の原文の抜粋と日本語の要約 |
-| OWASP Top 10 Proactive Controls Future Top 10 (WIP)(commit 4f5cb1081b42) | OWASP Foundation | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | 項目の原文の抜粋と日本語の要約 |
-| ANSSI Secure Rust Guidelines(commit 3f9e2e28095d、最終更新2026-05-18) | ANSSI | [Etalab-2.0](../LICENSES/etalab-2.0.md) | 規則の原文の抜粋と日本語の要約 |
-| IPA資料(Referencesのipa_websecurity、ipa_20、ipa_ec) | 独立行政法人情報処理推進機構 | IPAの利用条件(LicenseRef-IPA)。引用・転載時は機構名、資料名、URLを明記する | 項目の原文の抜粋と日本語の要約 |
-| 2026 Minimum Elements for a Software Bill of Materials (SBOM) | CISA, NSA, FBI, ASD's ACSC, Cyber Centre, NUKIB, ANSSI, BSI, CERT-In, ACN, METI, NCO, NIS/NCSC, KISA, NCSC-NL, NCSC-NZ, NASK, NBU | [TLP:CLEAR](../LICENSES/LicenseRef-TLP-CLEAR.txt) | Summary of the data field definitions |
-
-# 各細目資料
+# Requirement notes
 
 ## ASVS 6.2.4
 
@@ -282,3 +245,42 @@ SBOMはリリースごとに作り、推移的依存を含むすべての構成�
 | Component Data | Component Version | Version given by the producer, or unknown. |
 
 [^sbom-2026]: [CISA et al., "2026 Minimum Elements for a Software Bill of Materials (SBOM)", 2026-07-29](https://www.ic3.gov/CSA/2026/260729.pdf)
+
+# Generating sources.tsv
+
+列は`reference`、`id`、`heading`、`level`、`text`の5つ。値の引用符は付けず、セル内の空白と改行は半角スペース1つにまとめる。行の順序は下表の資料順、資料内は原典の出現順。該当する値がない列は空にする。
+
+Source列のパスは、GitHub由来の資料はReferences表のVersionのcommitまたはタグにおけるリポジトリ内のパス、IPA資料はこのディレクトリからの相対パス。
+
+| Reference | Source | Id | Heading | Level | Text |
+|-|-|-|-|-|-|
+| ASVS | `5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.csv`の全行 | req_idから先頭の`V`を除く | section_idから先頭の`V`を除き、半角スペースとsection_nameを続ける | `L`+L列 | req_description |
+| OSPS | `baseline/OSPS-*.yaml`をファイル名の昇順に読み、各controlのassessment-requirementsのうち、`state: Retired`でないもの | id | controlのtitle | applicabilityのmaturity-Nのうち最小のNに`L`を付ける | text |
+| Badge | `criteria/criteria.yml`の`'0'`(Passing)配下を記載順に辿った各基準 | 基準の識別子 | 第1階層の分類名 | category | `docs/criteria.md`の`<a name="識別子"></a>`から直後の` <sup>`までの本文。HTMLタグを除き、文字参照を戻す |
+| PC | `docs/the-top-10/`のc1〜c10の各mdで、`## Implementation`節の`###`見出し。`####`は含めない | `Cn.k`(kは節内の見出し順)。`###`見出しがない章は`Cn` | H1の`Cn: `以降 | 空 | 見出しから先頭の`N) `を除いたもの。`###`見出しがない章はheadingと同じ |
+| ANSSI | `src/en/`配下のmd全ファイル(サブディレクトリを含む)をパスの昇順に読み、HTMLコメントの外にある`<div class="reco">`要素を抜く | id属性 | title属性 | type属性 | 要素の中身 |
+| IPA | `ipa_websecurity/000044403.xlsx`の1シート目で、「H 解説」列値が`N-(`で始まる行 | 「H 解説」列値 | 「B 脆弱性の種類」列値。C列に小区分があれば半角スペースで続ける。B列は空なら直前の値、C列は空なら同じB列の範囲内でのみ直前の値 | 「D 対策の性質」列値。空なら直前の値 | 「G 実施項目」列値 |
+| 20ヶ条 | `ipa_20/000070296.xlsx`の1シート目で、B列が`(N)`の行 | 括弧内の数字 | 「C カテゴリ」列値。空なら直前の値 | 空 | 「D 実施項目」列値 |
+| EC | `ipa_ec/000109335.xlsx`の構築時、運用時の2シートで、「B 要件NO」列値が整数の行 | `構築 N`または`運用 N` | `構築`または`運用` | 「D 区分」列値 | 「C セキュリティ対策要件（構築時）」または「...（運用時）」列値 |
+
+# License
+
+ライセンス本文は[LICENSES](../LICENSES)に、ファイル単位のSPDX情報は[REUSE.toml](../REUSE.toml)に置く。
+資料に由来する部分は元の資料のライセンスに従い、それ以外の部分はApache-2.0とする。
+
+| File | License |
+|-|-|
+| asvs_ja.tsv | CC-BY-SA-4.0(OWASP ASVS 5.0.0の翻訳) |
+| asvs_summary.tsv | summary列はCC-BY-SA-4.0(OWASP ASVS 5.0.0の要約)、id列とrefs列はApache-2.0 |
+| sources.tsv | 行ごとに、reference列の資料のライセンス |
+| README.md | Remaining、Cross-cuttingの各行は要約元の資料のライセンス、ASVS 15.1.2の表のSummary列は要約元の資料のライセンス、それ以外はApache-2.0 |
+
+| Source | Author | License | Changes |
+|-|-|-|-|
+| OWASP Application Security Verification Standard 5.0.0 | OWASP Foundation | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | 要件の原文の抜粋、日本語への翻訳と要約 |
+| OpenSSF OSPS Baseline v2026.08.28 | Open Source Security Foundation | [Apache-2.0](../LICENSES/Apache-2.0.txt) | 要件の原文の抜粋と日本語の要約 |
+| OpenSSF Best Practices Badge基準 | The Linux Foundation, the Institute for Defense Analyses, and other project contributors | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)以降 | 基準の原文の抜粋と日本語の要約 |
+| OWASP Top 10 Proactive Controls Future Top 10 (WIP)(commit 4f5cb1081b42) | OWASP Foundation | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | 項目の原文の抜粋と日本語の要約 |
+| ANSSI Secure Rust Guidelines(commit 3f9e2e28095d、最終更新2026-05-18) | ANSSI | [Etalab-2.0](../LICENSES/etalab-2.0.md) | 規則の原文の抜粋と日本語の要約 |
+| IPA資料(Referencesのipa_websecurity、ipa_20、ipa_ec) | 独立行政法人情報処理推進機構 | IPAの利用条件(LicenseRef-IPA)。引用・転載時は機構名、資料名、URLを明記する | 項目の原文の抜粋と日本語の要約 |
+| 2026 Minimum Elements for a Software Bill of Materials (SBOM) | CISA, NSA, FBI, ASD's ACSC, Cyber Centre, NUKIB, ANSSI, BSI, CERT-In, ACN, METI, NCO, NIS/NCSC, KISA, NCSC-NL, NCSC-NZ, NASK, NBU | [TLP:CLEAR](../LICENSES/LicenseRef-TLP-CLEAR.txt) | Summary of the data field definitions |
