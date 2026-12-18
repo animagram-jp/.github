@@ -1,3 +1,7 @@
+---
+modified: 2026-12-18
+---
+
 These are the common rules for development. This content applies to everyone, whether human or not.  
 The top priority is keeping the codebase in a state where the person in charge can stay comprehensively aware of every element in it.  
 For cases where the rules below don't apply, use judgment that serves this goal.  
