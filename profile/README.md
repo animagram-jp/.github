@@ -1,5 +1,9 @@
 # animagram
 
+<picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../distribution/image/animagram_dark.svg">
+    <img src="../distribution/image/animagram_light.svg" alt="animagram" width="96"></picture>
+
 - The word "anima" is the name of concepts and existences.
 - The word "gram" is name of written expression (human language or commands to computers).
 - Now I, Andyou am currently developing a new web system that can be ubiquitous in daily life.
