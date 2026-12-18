@@ -4,7 +4,7 @@
 - The word "gram" is name of written expression (human language or commands to computers).
 - Now I, Andyou am currently developing a new web system that can be ubiquitous in daily life.
 
-- Theme color: `#5B2F91`(sRGB: `91, 47, 145`)
+- Theme color: `#572F92`(sRGB: `87, 47, 146`)
 - Common development rules: [CONTRIBUTING.md](../.github/CONTRIBUTING.md)
 - Common quality checklist: [quality_checklist](../quality_checklist/README.md)
 
